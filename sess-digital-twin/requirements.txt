@@ -1,0 +1,9 @@
+# Core requirements for SESS (Solar Energy Storage System) IoT Digital Twin
+starlette>=0.36.0
+uvicorn>=0.30.0
+paho-mqtt>=2.0.0
+matplotlib>=3.8.0
+XlsxWriter>=3.1.0
+reportlab>=4.0.0
+pandas>=2.0.0
+numpy>=1.24.0
