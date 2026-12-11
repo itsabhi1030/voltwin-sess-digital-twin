@@ -901,6 +901,26 @@ export const WaveformCharts: React.FC<WaveformChartsProps> = ({
       ? 'h-[200px] sm:h-[235px]'
       : 'h-[270px] sm:h-[340px]';
 
+  const renderSyncCursorButton = (inactiveBgClass: string) => (
+    <button
+      type="button"
+      onClick={() => {
+        setSyncCursor((prev) => !prev);
+        setSharedHoverMs(null);
+      }}
+      aria-pressed={syncCursor}
+      className={`flex items-center gap-1.5 px-3 py-1.5 text-sm font-mono rounded-xl border whitespace-nowrap transition-colors ${
+        syncCursor
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+          : `${inactiveBgClass} text-slate-400 border-emerald-900/60 hover:text-slate-200`
+      }`}
+      title="Synchronize crosshair cursor across waveforms"
+    >
+      <Crosshair className="w-4 h-4" />
+      <span className="hidden sm:inline">Sync Cursor</span>
+    </button>
+  );
+
   return (
     <div className="space-y-3">
       <div className="flex flex-col gap-2">
@@ -940,6 +960,8 @@ export const WaveformCharts: React.FC<WaveformChartsProps> = ({
                 </button>
               ))}
             </div>
+
+            {renderSyncCursorButton('bg-[#0B1C15]')}
           </div>
         </div>
 
@@ -970,6 +992,8 @@ export const WaveformCharts: React.FC<WaveformChartsProps> = ({
               baseEndMs={baseEndMs}
               gaps={gaps}
               onExpand={() => openModalForCard(ch)}
+              externalHoverMs={!modalOpen && syncCursor ? sharedHoverMs : undefined}
+              onHoverMsChange={!modalOpen && syncCursor ? setSharedHoverMs : undefined}
               className={ch === 'lux' && activeChannel === 'all' ? 'lg:col-span-2' : ''}
             />
           ))}
@@ -1061,23 +1085,7 @@ export const WaveformCharts: React.FC<WaveformChartsProps> = ({
                   </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSyncCursor((prev) => !prev);
-                    setSharedHoverMs(null);
-                  }}
-                  aria-pressed={syncCursor}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-sm font-mono rounded-xl border whitespace-nowrap transition-colors ${
-                    syncCursor
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                      : 'bg-[#050E0A] text-slate-400 border-emerald-900/60 hover:text-slate-200'
-                  }`}
-                  title="Synchronize crosshair cursor across side-by-side waveforms"
-                >
-                  <Crosshair className="w-4 h-4" />
-                  <span className="hidden sm:inline">Sync Cursor</span>
-                </button>
+                {renderSyncCursorButton('bg-[#050E0A]')}
 
                 <button
                   type="button"
