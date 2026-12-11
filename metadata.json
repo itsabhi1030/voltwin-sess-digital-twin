@@ -1,0 +1,5 @@
+{
+  "name": "VolTwin - SESS IoT Digital Twin",
+  "description": "IoT Digital Twin for Solar Energy Storage Systems (1S / 3S Li-Ion packs) using ESP32 telemetry over MQTT and USB Serial, Thevenin ECM State of Health estimation, SQLite history archiving, and Excel/CSV/PDF report exports.",
+  "requestFramePermissions": []
+}
